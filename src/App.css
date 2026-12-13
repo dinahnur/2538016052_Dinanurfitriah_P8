@@ -1,0 +1,330 @@
+/* Memuat tipografi tulisan tangan dan menyimpan seluruh palet warna. */
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Patrick+Hand&display=swap");
+
+:root {
+  --cream: #eaf3fc;
+  --peach: #cfe5f8;
+  --card: #ffffff;
+  --border: #c9def1;
+  --salmon: #4a8bc9;
+  --salmon-dark: #3a78b5;
+  --pink-pale: #dbeafe;
+  --yellow-pale: #e7f2fc;
+  --mint-pale: #e3f1f8;
+  --text: #1f2937;
+  --text-muted: #6b7280;
+  --done: #9aaec0;
+  --red: #e57373;
+  --white: #ffffff;
+  --peach-shadow: rgba(47, 123, 191, 0.18);
+  --peach-glow: rgba(47, 123, 191, 0.18);
+  --paper-shadow: rgba(15, 58, 95, 0.07);
+}
+
+/* Menata kanvas krem dengan semburat peach lembut di sudut halaman. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 1px 16px;
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(ellipse at top left, var(--peach) 0%, transparent 38%),
+    radial-gradient(ellipse at bottom right, var(--peach) 0%, transparent 34%);
+  color: var(--text);
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.05rem;
+}
+
+/* Membuat kartu jurnal terang yang lapang dan membulat. */
+.app {
+  max-width: 480px;
+  margin: 8vh auto 40px;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: 0 10px 30px var(--peach-shadow);
+}
+
+/* Menghias judul dengan hati kecil dan garis tipis di bawahnya. */
+h1 {
+  position: relative;
+  margin: 0 0 30px;
+  color: var(--text);
+  font-family: "Caveat", cursive;
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+
+h1::after {
+  display: inline-block;
+  margin-left: 8px;
+  color: var(--salmon);
+  content: "♥";
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.25rem;
+  vertical-align: middle;
+}
+
+h1::before {
+  position: absolute;
+  bottom: -13px;
+  left: 50%;
+  width: 58px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--salmon);
+  content: "";
+  transform: translateX(-50%);
+}
+
+/* Merapikan baris formulir dan memberi fokus lembut pada kolom input. */
+.todo-form {
+  margin-bottom: 18px;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.form-row input {
+  min-width: 0;
+  flex: 1;
+  padding: 10px 16px;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  outline: none;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-row input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-row input:focus {
+  border-color: var(--salmon);
+  box-shadow: 0 0 0 4px var(--peach-glow);
+}
+
+/* Menyamakan transisi tombol dan memberi gaya pill pada aksi tambah. */
+button {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-row button {
+  flex: 0 0 auto;
+  padding: 10px 19px;
+  background: var(--salmon);
+  color: var(--white);
+  font-size: 0.95rem;
+}
+
+.form-row button:hover {
+  background: var(--salmon-dark);
+  box-shadow: 0 4px 10px var(--peach-glow);
+  transform: translateY(-2px);
+}
+
+/* Menampilkan pesan validasi kecil dan mudah dibaca. */
+.error {
+  margin: 7px 0 0;
+  color: var(--red);
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+/* Merangkum jumlah tugas dalam badge pink pucat. */
+.stats {
+  width: fit-content;
+  margin: 0 auto 17px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--pink-pale);
+  color: var(--text);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Menata filter pill dengan penanda salmon untuk pilihan aktif. */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.filter {
+  padding: 5px 14px;
+  border-color: var(--pink-pale);
+  background: transparent;
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+.filter:hover {
+  background: var(--pink-pale);
+}
+
+.filter.active {
+  border-color: var(--salmon);
+  background: var(--salmon);
+  color: var(--white);
+}
+
+.filter.active:hover {
+  background: var(--salmon-dark);
+}
+
+/* Menyusun tugas seperti catatan kertas dengan rotasi halus bergantian. */
+.todo-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 2px 6px var(--paper-shadow);
+  animation: note-appear 0.35s ease both;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.todo-item:nth-child(odd) {
+  transform: rotate(0.6deg);
+}
+
+.todo-item:nth-child(even) {
+  transform: rotate(-0.6deg);
+}
+
+.todo-item:hover {
+  border-color: var(--salmon);
+  box-shadow: 0 5px 12px var(--paper-shadow);
+  transform: rotate(0) translateY(-2px);
+}
+
+/* Menjaga teks tugas fleksibel dan status selesai tetap tercoret. */
+.text {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.text.done {
+  color: var(--done);
+  text-decoration: line-through;
+}
+
+/* Membuat checkbox cukup besar dengan aksen pink salmon. */
+.todo-item input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  accent-color: var(--salmon);
+  cursor: pointer;
+}
+
+/* Menata tombol hapus kecil dengan perubahan warna saat diarahkan. */
+.btn-delete {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border-color: var(--pink-pale);
+  background: var(--pink-pale);
+  color: var(--red);
+  font-size: 0.86rem;
+}
+
+.btn-delete:hover {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--white);
+}
+
+/* Memberi kondisi kosong tampilan kertas putus-putus berhias hati. */
+.empty {
+  position: relative;
+  margin: 0;
+  padding: 23px 14px;
+  border: 1px dashed var(--salmon);
+  border-radius: 16px;
+  background: var(--pink-pale);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.empty::before {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--salmon);
+  content: "♥";
+  font-size: 1rem;
+}
+
+/* Menganimasikan catatan saat muncul tanpa mengubah struktur komponen. */
+@keyframes note-appear {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Mengurangi ruang dan menumpuk form pada layar ponsel. */
+@media (max-width: 500px) {
+  .app {
+    margin: 6vh auto 28px;
+    padding: 25px 19px;
+  }
+
+  h1 {
+    font-size: 2.45rem;
+  }
+
+  .form-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .form-row button {
+    align-self: center;
+  }
+
+  .todo-item {
+    padding: 10px;
+  }
+}
